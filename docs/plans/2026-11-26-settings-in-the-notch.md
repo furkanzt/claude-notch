@@ -53,7 +53,9 @@ sound was on. The user asked for this not to need All settings. The Sound card n
 - **A grey line** when something mutes the sounds right now (`SoundMute`): "Quiet hours now: no
   sound until 08:00." or "A Focus is on: only permission requests and questions make a
   sound." Quiet hours win because they mute everything. Silent mode needs no line, since its
-  switch is on the same card.
+  switch is on the same card. *Replaced the same day*: silent mode became the Mode picker
+  (Normal, Quiet, Meeting) and this line became the one under it (`ModeLine`), see
+  [2026-12-02-alert-modes.md](2026-12-02-alert-modes.md).
 - **Fit or scroll** (`View.scrollsPast`): the card adds about 45 pt, so the right column is now
   as tall as the left one. Measured in a test copy (en and tr), the page with every module on,
   the weather note and the quiet-hours line is 485 pt of the 560 pt cap. Two more warnings at
