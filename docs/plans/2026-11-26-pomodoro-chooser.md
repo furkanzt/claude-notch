@@ -21,7 +21,7 @@ in `Sources/ClaudeNotchCore` (pure, tested); UI in `Sources/ClaudeNotch`.
 | 6 | ⏲ menu in the panel | Lists the same rows ("Ultradian · 90 / 20 · default") in place of the single "Pomodoro (…)" line |
 | 7 | Closing | esc, ⌃⌥P again, ⌃⌥Space, or a click elsewhere (the chooser loses the keyboard) close it without starting anything. The app in front gets the keyboard back |
 | 8 | Question keys | ⌃⌥1…4 stay the question-option keys. While the chooser is open no question or permission is on screen, so ⌃⌥1…4 are not registered and ⌃⌥Y / ⌃⌥N find nothing to act on. An open panel turns into the chooser in place (one opened with ⌃⌥Space keeps the keyboard and the app to give it back to) |
-| 9 | Shortcut title | "Start / pause Pomodoro" → "Choose / pause Pomodoro" (tr: "Pomodoro seç / duraklat") |
+| 9 | Shortcut title | "Start / pause Pomodoro" → "Choose / pause Pomodoro" (tr: "Pomodoro seç / duraklat"); the Settings clean-up the same day renamed it "Start or pause the timer" (approved wording, `2026-11-26-settings-in-the-notch.md`) |
 
 ## How it is built
 
