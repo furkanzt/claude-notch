@@ -36,6 +36,31 @@ the list back (deciding nothing), a request or question that arrives brings it b
 cards then wait the new-card delay. Before this fix a request behind Quick settings was allowed
 by ⌃⌥Y (shown in a test copy).
 
+## Claude's sounds on the quick page (added 2026-12-02)
+
+The user heard no sound with no Focus on and silent mode and quiet hours off. All four
+Claude sounds (`sound.permission`, `.question`, `.done`, `.error`) were off. Only the
+Settings window's Notifications tab showed them, so the quick page's Sound card looked as if
+sound was on. The user asked for this not to need All settings. The Sound card now has:
+
+- **Claude sounds**: one switch, on while any of the four is on. Turning it off turns all four
+  off. Turning it back on turns all four on, so an earlier mix is not kept
+  (`NotchSettings.claudeSounds`). Turning it on plays the permission sound once as a sample.
+- **Four ticks** under it (Permission, Question, Done, Error): one line at the 600 pt panel in
+  en and tr, falling back to two per line and then one per line (`SoundTicks`). Ticking one
+  plays its sound once. A sample plays even in quiet hours or silent mode, as the Settings
+  window's sound picker does. Picking a different sound per event stays in the window.
+- **A grey line** when something mutes the sounds right now (`SoundMute`): "Quiet hours now: no
+  sound until 08:00." or "A Focus is on: only permission requests and questions make a
+  sound." Quiet hours win because they mute everything. Silent mode needs no line, since its
+  switch is on the same card.
+- **Fit or scroll** (`View.scrollsPast`): the card adds about 45 pt, so the right column is now
+  as tall as the left one. Measured in a test copy (en and tr), the page with every module on,
+  the weather note and the quiet-hours line is 485 pt of the 560 pt cap. Two more warnings at
+  once (calendar access and Spotify permission, about 45 pt each) would pass the cap, and the
+  panel would cut off the footer's All settings…. The page therefore stays one page at its own
+  height and scrolls only when it would not fit under the band.
+
 ## Left as it was (reported, not removed)
 
 - `ShelfExpiry.settingsHelp` (Core) is no longer used by the window; only tests call it.
