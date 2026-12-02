@@ -42,7 +42,18 @@ by ⌃⌥Y (shown in a test copy).
 - Old string keys whose texts changed (e.g. "Rich", "Beside the notch (compact)", the old
   captions) stay in the tables, unused.
 
-## Parked: the timer alarm (next, needs a hands-on test first)
+## The timer alarm (built)
+
+Decided with the user after the measurements below: look **A · Violet beacon** (the ears turn
+violet with dark digits, a glow breathes until seen; shown on every phase end, also with sound
+on); **every touch** answers with pulses while a muted alarm waits, for 10 minutes; the
+private framework is used with a safe fallback (visual only). Seen = opening the notch any way,
+clicking the timer, or acting on the timer; an alarm raised while the panel is open counts as
+seen. Violet is the timer's alone in the closed notch (the shelf note's dot moved to grey; the
+shelf's accent inside the open panel stays light violet). Mock: three looks (beacon, strobe,
+banner) with the notch's other signals beside them.
+
+### The original request and the measurements
 
 When the timer ends while its chime is muted (silent mode, quiet hours or a Focus):
 
@@ -52,6 +63,19 @@ When the timer ends while its chime is muted (silent mode, quiet hours or a Focu
 3. A notch look of its own for the timer ending, told apart from every other notification at
    a glance (not blue: blue is "a chat finished").
 
-Unknowns to measure on the user's Mac before designing: whether a pulse is heard / felt with no
-finger on the trackpad, whether pulses work with the display asleep, and whether a resting,
-unmoving finger can be noticed (no public API; MultitouchSupport is private).
+Measured on the user's Mac (2026-11-26, a throwaway probe app: NSHapticFeedbackManager +
+the private MultitouchSupport contact callback, run as an accessory app):
+
+| Question | Result |
+|---|---|
+| A burst (5 pulses x 3 patterns: generic, levelChange, alignment) with NO finger on the trackpad | Not heard, not felt, twice: the trackpad only pulses under a touching finger |
+| A finger resting on the trackpad (no click, no force) noticed? | Yes, every touch-down and lift, within milliseconds, no permission prompt (1 multitouch device) |
+| 3 pulses answering a touch, felt? | Yes, but only 2 of 3: the first pulse, sent at the touch-down itself, is lost (start ~0.1 s later, or send 4) |
+| Display asleep (`pmset displaysleepnow`) | Touches still noticed, pulses felt as with the screen on; a resting finger wakes the display at the first touch |
+
+So part 1 (a burst heard through the table) is not possible with the public haptics; a burst
+only helps when a finger is on the trackpad at that moment. Part 2 (touch to check) works,
+also with the screen off, and the touch wakes the screen, so the notch's alarm look is seen
+at the same moment. MultitouchSupport is private: it may change with a macOS update, so the
+feature must fail safe (no touch watch -> only the visual alarm) and watch only while an
+alarm is waiting.
